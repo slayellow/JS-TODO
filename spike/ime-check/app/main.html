@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+<title>업무노트 시험판 (버리는 코드)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><b>업무노트 시험판</b><span>버리는 코드. 회사 PC에서 한글 입력, 위젯, 저장이 되는지만 봅니다.</span></header>
+<main>
+  <section id="side">
+    <ol id="tests"></ol>
+    <span class="label">관찰 (직접 보고 누르기)</span>
+    <div id="obs"></div>
+    <button id="reset">결과 모두 지우기</button>
+    <span class="label">진단</span>
+    <pre id="diag"></pre>
+  </section>
+  <section id="work">
+    <div id="now">
+      <p><b id="now-id"></b><br><span id="now-say"></span></p>
+      <button id="check">확인</button> <button id="retry">다시</button> <button id="skip">건너뛰기</button>
+      <p class="help">영문으로 쳐졌거나 내가 잘못 친 게 확실하면 [다시]. 글자가 사라지거나, 같은 글자가 한 번 더 들어가거나(예: 점검검), 엉뚱한 곳에 들어가면 고치지 말고 그대로 [확인]. 할 수 없는 시험은 [건너뛰기]. 끝난 시험도 왼쪽 목록을 눌러 다시 할 수 있고, 할 때마다 기록됩니다.</p>
+      <p id="now-got"></p>
+    </div>
+    <label class="area" data-area="cap"><span>빠른 추가</span><input id="cap" autocomplete="off" placeholder="할 일을 적고 Enter"></label>
+    <ul id="items"></ul>
+    <div class="area" data-area="editor"><span>편집기 (Tiptap)</span><div id="editor"></div></div>
+    <div class="area" data-area="plain"><span>비교용 칸 (편집기 없이 브라우저 기본 입력)</span><div id="plain" contenteditable="true"></div></div>
+  </section>
+</main>
+<footer>
+  <span class="label">결과 (이 글을 그대로 알려 주세요)</span>
+  <pre id="summary"></pre>
+</footer>
+<script src="build/main-page.js"></script>
+</body>
+</html>
