@@ -1,0 +1,54 @@
+# build
+build/
+install/
+log/
+CMakeFiles/
+*.o
+*.a
+*.so
+*.dll
+*.lib
+*.dylib
+*.exp
+*.pdb
+*.exe
+out/
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+# weights / engines
+*.pt
+*.pth
+*.onnx
+*.engine
+*.hef
+*.trt
+*.dlc
+*.tflite
+# experiments (research-loop): artifacts stay local, documents hold the path
+runs/
+# editor / local
+.vscode/
+.idea/
+.DS_Store
+*.log
+*.old
+*.orig
+CLAUDE.local.md
+.claude/settings.local.json
+
+# secrets: CLAUDE.md says they come from the environment or a git-ignored file
+.env
+.env.*
+!.env.example
+.envrc
+*.pem
+*.key
+
+# local tools: brainstorm sessions and machine-specific preview config
+.superpowers/
+.claude/launch.json
+# electron-builder resources (installer.nsh), not a build output
+!spike/ime-check/build/

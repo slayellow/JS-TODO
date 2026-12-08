@@ -1,0 +1,33 @@
+* { box-sizing: border-box; }
+body { margin: 0; color: #1d2329; background: #fbfbf9; font: 14px/1.5 "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; }
+header { padding: 10px 16px; border-bottom: 1px solid #d9dde1; }
+header span { margin-left: 10px; color: #5b6670; }
+main { display: grid; grid-template-columns: 280px 1fr; }
+#side { padding: 12px 16px; border-right: 1px solid #d9dde1; }
+#diag { margin-top: 6px; color: #5b6670; font-size: 11px; word-break: break-all; }
+.label { display: block; margin-top: 14px; color: #5b6670; font-size: 12px; }
+footer .label { margin-top: 0; }
+#tests { margin: 0 0 12px; padding: 0; list-style: none; }
+#tests li { padding: 4px 8px; border-radius: 4px; cursor: pointer; white-space: pre; }
+#tests li.cur { background: #e3ebf3; font-weight: 600; }
+#work { display: grid; gap: 10px; align-content: start; max-width: 780px; padding: 12px 16px; }
+#now { padding: 10px 12px; border: 1px solid #d9dde1; border-radius: 6px; background: #fff; }
+#now p { margin: 0 0 8px; }
+#now-got { color: #5b6670; }
+#now .help { margin: 8px 0 4px; color: #5b6670; font-size: 12px; }
+#obs { display: grid; gap: 8px; margin: 6px 0 12px; font-size: 12px; }
+#obs button { margin: 3px 4px 0 0; padding: 2px 8px; font-size: 12px; }
+#obs button.on { border-color: #2f5d8a; background: #2f5d8a; color: #fff; }
+.area { display: block; padding: 8px; border: 1px solid #d9dde1; border-radius: 6px; background: #fff; }
+.area.on { outline: 2px solid #2f5d8a; }
+.area > span { display: block; margin-bottom: 4px; color: #5b6670; font-size: 12px; }
+#cap { width: 100%; padding: 6px 8px; font: inherit; }
+#items { margin: 0; color: #5b6670; }
+#editor .ProseMirror, #plain { min-height: 56px; padding: 6px 8px; border: 1px solid #e4e7ea; border-radius: 4px; outline: none; }
+#editor p { margin: 0 0 4px; }
+ul[data-type="taskList"] { margin: 0; padding-left: 4px; list-style: none; }
+ul[data-type="taskList"] li { display: flex; gap: 6px; }
+footer { padding: 10px 16px; border-top: 1px solid #d9dde1; }
+pre { margin: 0; white-space: pre-wrap; font: 13px/1.5 Consolas, Menlo, monospace; }
+#summary { font-size: 15px; font-weight: 600; }
+button { padding: 4px 12px; font: inherit; }

@@ -1,0 +1,53 @@
+{
+  "name": "worknote-spike",
+  "productName": "WorknoteSpike",
+  "version": "0.0.3",
+  "private": true,
+  "description": "Worknote prototype",
+  "author": "worknote",
+  "main": "main.js",
+  "scripts": {
+    "build": "esbuild src/main-page.js src/widget-page.js --bundle --format=iife --target=chrome130 --outdir=app/build",
+    "start": "npm run build && electron .",
+    "selftest": "npm run build && electron . --selftest",
+    "dist:win": "npm version patch --no-git-tag-version && npm run build && electron-builder --win --x64"
+  },
+  "build": {
+    "appId": "local.worknote.spike",
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "zip"
+      ],
+      "signExecutable": false,
+      "artifactName": "${productName}-${version}-win-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "packElevateHelper": false,
+      "deleteAppDataOnUninstall": true,
+      "artifactName": "${productName}-Setup-${version}.${ext}"
+    }
+  },
+  "overrides": {
+    "prosemirror-view": "1.44.2"
+  },
+  "devDependencies": {
+    "@tiptap/core": "3.35.2",
+    "@tiptap/extension-list": "3.35.2",
+    "@tiptap/pm": "3.35.2",
+    "@tiptap/starter-kit": "3.35.2",
+    "electron": "45.6.1",
+    "electron-builder": "26.18.0",
+    "esbuild": "0.28.2"
+  }
+}
