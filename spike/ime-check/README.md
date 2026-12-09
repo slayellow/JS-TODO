@@ -28,7 +28,7 @@ npm run dist:win
 | electron 45.6.1 | 고른 스택 |
 | electron-builder 26.18.0 | 관리자 없는 NSIS 설치 파일과 zip |
 | esbuild | 샌드박스 렌더러는 require가 없어 Tiptap을 한 파일로 묶음 |
-| @tiptap/* 3.35.2 | 시험 대상 편집기. prosemirror-view는 1.44.2 고정 (1.42.7~1.44.0 IME 회귀) |
+| @tiptap/* 3.35.2 | 시험 대상 편집기. prosemirror-view는 1.44.2 고정. Chrome/macOS에서 조합 중 Backspace가 조합을 취소하는 문제(ueberdosis/tiptap#8626, prosemirror-view 1.42.7 이후)가 이 판에서 풀렸는지는 확인되지 않음. 판을 올릴 때마다 한글 입력을 다시 시험 |
 
 ## 회사 PC 시험 순서
 
