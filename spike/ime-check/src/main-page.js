@@ -25,8 +25,8 @@ const DONE = ' 다 쳤으면 스페이스를 한 번 누른 다음 [확인].';
 // backspace: a Backspace must hit a composing syllable. commitBy: a syllable must still be
 // composing at that event (main window blur, or a click).
 const TESTS = [
-  { id: 'T1', name: '빠른 추가', area: 'cap', kind: 'capture', from: 'main', want: '센서 점검',
-    say: '빠른 추가 칸을 클릭하고 "센서 점검"을 치세요.' + ONE_ENTER },
+  { id: 'T1', name: '빠른 추가', area: 'cap', kind: 'capture', from: 'main', want: '문서 점검',
+    say: '빠른 추가 칸을 클릭하고 "문서 점검"을 치세요.' + ONE_ENTER },
   { id: 'T2', name: '위젯에서 추가', area: 'widget', kind: 'capture', from: 'widget', want: '보고서 초안',
     say: '오른쪽 위 위젯의 입력 칸을 클릭하고 "보고서 초안"을 치세요.' + ONE_ENTER + ' [확인]은 왼쪽 큰 창에 있습니다.' },
   { id: 'T3', name: '창 바꾼 뒤 추가', area: 'cap', kind: 'capture', from: 'main', want: '회의록 정리',
