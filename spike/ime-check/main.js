@@ -85,9 +85,9 @@ function sqliteCheck() {
     const db = new DatabaseSync(dataFile('spike.db'));
     db.exec("CREATE VIRTUAL TABLE IF NOT EXISTS notes USING fts5(body, tokenize='trigram'); DELETE FROM notes;");
     const insert = db.prepare('INSERT INTO notes(body) VALUES (?)');
-    for (const body of ['주간 보고서 작성', '센서 점검 일정', '회의록 정리']) insert.run(body);
+    for (const body of ['주간 보고서 작성', '문서 점검 일정', '회의록 정리']) insert.run(body);
     // Trigram needs 3+ characters, so 2-syllable words fall back to LIKE.
-    const fts = db.prepare('SELECT count(*) AS n FROM notes WHERE notes MATCH ?').get('"센서 점검"').n;
+    const fts = db.prepare('SELECT count(*) AS n FROM notes WHERE notes MATCH ?').get('"문서 점검"').n;
     const like = db.prepare('SELECT count(*) AS n FROM notes WHERE body LIKE ?').get('%회의%').n;
     const sqliteVersion = db.prepare('SELECT sqlite_version() AS v').get().v;
     db.close();

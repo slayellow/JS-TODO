@@ -78,26 +78,26 @@ module.exports = async function selftest({ win, widget, openFromTray }, outDir) 
   // Negative controls: broken outcomes the verdict must mark X, or ? when the test did not really run.
   const neg = {};
   neg.T1_double = await run('T1', focusMain('#cap'), async () => {
-    await typeKo(M, '센서 점');
+    await typeKo(M, '문서 점');
     await enter(M);
     await wait(150);
     await typeKo(M, '검');
     await enter(M);
   });
   neg.T1_swallowed = await run('T1', focusMain('#cap'), async () => {
-    await typeKo(M, '센서 점', '검');
+    await typeKo(M, '문서 점', '검');
     await key(M, 'rawKeyDown', 229, 'Enter', 'Process'); // the IME eats the first Enter
     await commit(M, '검');
     await wait(150);
     await enter(M); // so the user presses it again
   });
   neg.T1_leftover = await run('T1', focusMain('#cap'), async () => {
-    await typeKo(M, '센서 점검');
+    await typeKo(M, '문서 점검');
     await enter(M);
     await typeKo(M, '검');
   });
   neg.T1_notComposing = await run('T1', focusMain('#cap'), async () => {
-    await typeKo(M, '센서 점검');
+    await typeKo(M, '문서 점검');
     await enter(M);
   });
   neg.E1_moved = await run('E1', focusEditor, async () => {
@@ -157,7 +157,7 @@ module.exports = async function selftest({ win, widget, openFromTray }, outDir) 
   await page('spike.reset()');
   const out = {};
   out.T1 = await run('T1', focusMain('#cap'), async () => {
-    await typeKo(M, '센서 점', '검');
+    await typeKo(M, '문서 점', '검');
     await enter(M, '검');
   });
   out.T2 = await run('T2', focusWidget, async () => {
